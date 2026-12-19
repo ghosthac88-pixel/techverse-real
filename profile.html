@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechVerse - Amara Kalu</title>
+  <link rel="icon" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Colours taken from the logo */
+:root {
+  --black: #05060f;
+  --card: #0d1024;
+  --line: #25295a;
+  --cyan: #12c8ff;
+  --blue: #2f5bff;
+  --purple: #a63cf5;
+  --text: #e8ebff;
+  --muted: #9aa0cf;
+  --gradient: linear-gradient(90deg, #12c8ff, #2f5bff, #a63cf5);
+}
+
+body {
+  font-family: "Source Sans 3", Arial, sans-serif;
+  background: var(--black);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: Orbitron, Arial, sans-serif; color: white; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Top bar ---------- */
+.topbar { background: #080a1a; border-bottom: 2px solid transparent;
+          border-image: var(--gradient) 1; }
+.topbar .container { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+.topbar img { height: 52px; width: 52px; }
+.topbar a { color: var(--muted); text-decoration: none; margin-left: 20px; }
+.topbar a:hover { color: var(--cyan); }
+
+/* ---------- Header ---------- */
+.header { padding: 35px 0; border-bottom: 1px solid var(--line); }
+.header .container { display: flex; gap: 25px; align-items: center; }
+.avatar {
+  width: 100px; height: 100px; border-radius: 50%; flex-shrink: 0;
+  background: var(--gradient); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Orbitron, Arial, sans-serif; font-size: 32px; font-weight: 700;
+}
+.header h1 { font-size: 26px; }
+.badge { display: inline-block; background: #1a1f4d; color: var(--cyan);
+         font-family: "Source Sans 3", Arial, sans-serif; font-size: 13px; font-weight: 600;
+         padding: 2px 10px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+.muted { color: var(--muted); }
+.bio { margin: 10px 0; max-width: 600px; }
+.buttons { margin-top: 15px; }
+
+.btn { padding: 10px 22px; border-radius: 6px; font-size: 16px; font-family: inherit;
+       font-weight: 600; cursor: pointer; border: 2px solid var(--blue); }
+.btn-main { background: var(--gradient); color: white; border-color: transparent; }
+.btn-main:hover { opacity: 0.85; }
+.btn-outline { background: transparent; color: var(--text); margin-left: 8px; }
+.btn-outline:hover { background: #151a45; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Stats ---------- */
+.stats { border-bottom: 1px solid var(--line); }
+.stats .container { display: flex; }
+.stat { flex: 1; text-align: center; padding: 15px 0; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: none; }
+.stat strong { display: block; font-size: 22px; color: var(--cyan); }
+.stat span { font-size: 14px; color: var(--muted); }
+
+/* ---------- Layout ---------- */
+.main { display: flex; gap: 25px; padding: 30px 20px; }
+.left { flex: 2; min-width: 0; }
+.right { flex: 1; min-width: 0; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        padding: 20px; margin-bottom: 20px; }
+.card h2 { font-size: 18px; margin-bottom: 12px; padding-bottom: 8px;
+           border-bottom: 2px solid; border-image: var(--gradient) 1; }
+.tag { font-size: 13px; color: var(--cyan); font-weight: 600; }
+.time { font-size: 13px; color: var(--muted); float: right; }
+.post { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.post:last-child { border-bottom: none; }
+.post h3 { margin: 4px 0; font-size: 16px; }
+.skill { display: inline-block; background: #151a45; color: var(--text); padding: 3px 12px;
+         border-radius: 4px; margin: 0 6px 8px 0; font-size: 14px; }
+.job { margin-bottom: 12px; }
+.job small { color: var(--muted); display: block; }
+
+/* ---------- Comments ---------- */
+.comments { margin-top: 12px; }
+.comment { background: #0a0d20; border: 1px solid var(--line); border-radius: 6px;
+           padding: 10px 12px; margin-top: 8px; }
+.comment.reply { margin-left: 25px; border-left: 3px solid var(--purple); }
+.comment .author { font-weight: 600; color: white; }
+.comment .author span { color: var(--cyan); font-size: 12px; margin-left: 6px; }
+.comment .replyto { font-size: 13px; color: var(--muted); }
+.comment p { margin: 4px 0; word-wrap: break-word; }
+.small-btn { background: none; border: none; color: var(--cyan); font-size: 14px;
+             cursor: pointer; margin-right: 12px; font-family: inherit; }
+.small-btn:hover { text-decoration: underline; }
+.small-btn.delete { color: #ff6b81; }
+
+.comment-form { margin-top: 10px; }
+.comment-form textarea, .box input, .box textarea {
+  width: 100%; padding: 10px; font-size: 16px; font-family: inherit;
+  background: #070918; color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+.comment-form textarea { height: 60px; resize: vertical; }
+.comment-form textarea:focus, .box input:focus, .box textarea:focus {
+  outline: 2px solid var(--blue); }
+.comment-form .row { margin-top: 6px; }
+.comment-form .btn { padding: 6px 16px; font-size: 14px; }
+.replying { font-size: 13px; color: var(--purple); margin: 8px 0 0; }
+
+.footer { border-top: 1px solid var(--line); color: var(--muted); text-align: center;
+          padding: 25px 0; font-size: 14px; }
+
+/* ---------- Popups ---------- */
+.overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+           background: rgba(0, 0, 0, 0.75); justify-content: center; align-items: center;
+           padding: 15px; z-index: 10; }
+.overlay.show { display: flex; }
+.box { background: var(--card); border: 1px solid var(--blue); width: 100%; max-width: 440px;
+       max-height: 90vh; overflow-y: auto; padding: 25px; border-radius: 10px; }
+.box h2 { margin-bottom: 5px; font-size: 20px; }
+.box label { display: block; margin: 14px 0 4px; font-weight: 600; }
+.box textarea { height: 120px; resize: vertical; }
+.error { color: #ff6b81; font-size: 14px; min-height: 20px; margin-top: 8px; }
+.box .actions { text-align: right; margin-top: 12px; }
+.popup { text-align: center; }
+.tick { width: 60px; height: 60px; margin: 0 auto 10px; border-radius: 50%;
+        background: var(--gradient); color: white; font-size: 30px;
+        display: flex; align-items: center; justify-content: center; }
+.popup p { margin: 8px 0 18px; color: var(--muted); }
+
+/* ---------- Phones and tablets ---------- */
+@media (max-width: 800px) { .main { flex-direction: column; } }
+@media (max-width: 600px) {
+  .header .container { flex-direction: column; text-align: center; }
+  .bio { margin-left: auto; margin-right: auto; }
+  .topbar a { margin-left: 12px; }
+  .btn { width: 100%; margin: 0 0 8px 0; }
+  .btn-outline { margin-left: 0; }
+  .box .actions .btn { width: 100%; }
+  .comment-form .btn { width: auto; }
+  .comment.reply { margin-left: 12px; }
+}
+    .hidden { display: none; }
+
+    @media (max-width: 600px) {
+      .topbar .container { height: auto; min-height: 70px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+      .topbar a { margin-left: 10px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar with logo -->
+  <div class="topbar">
+    <div class="container">
+      <a href="index.html" class="logo-link"><img src="logo.png" alt="TechVerse logo"></a>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="#posts">Posts</a>
+        <a href="#about">About</a>
+        <a href="login.html" id="loginLink">Login</a>
+        <a href="account.html" id="accountLink" class="hidden">My profile</a>
+        <a href="#" id="logoutLink" class="hidden">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile header -->
+  <div class="header">
+    <div class="container">
+      <div class="avatar">AK</div>
+      <div>
+        <h1>Amara Kalu <span class="badge">Core contributor</span></h1>
+        <p class="muted">@amara.builds</p>
+        <p class="bio">Backend engineer building distributed systems by day, tinkering with embedded circuits by night. Sharing what I learn with the TechVerse community.</p>
+        <p class="muted">Lagos, NG &nbsp;|&nbsp; Joined Mar 2024</p>
+        <div class="buttons">
+          <button class="btn btn-main" id="openMessage">Message</button>
+          <button class="btn btn-outline" id="connectBtn">Connect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="container">
+      <div class="stat"><strong>128</strong><span>Posts</span></div>
+      <div class="stat"><strong>3.4k</strong><span>Followers</span></div>
+      <div class="stat"><strong>421</strong><span>Following</span></div>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="container main">
+
+    <div class="left">
+      <div class="card" id="posts">
+        <h2>Recent posts</h2>
+
+        <div class="post">
+          <span class="time">2h ago</span>
+          <span class="tag">#distributed-systems</span>
+          <h3>Notes on tuning consensus timeouts</h3>
+          <p>Spent the weekend profiling our Raft implementation under network jitter, small write-up on what actually moved the needle for tail latency.</p>
+          <div class="comments" id="comments-1"></div>
+        </div>
+
+        <div class="post">
+          <span class="time">1d ago</span>
+          <span class="tag">#project-log</span>
+          <h3>Built a tiny PCB for a weather node</h3>
+          <p>First board I've etched myself. Talks to the mesh network we're prototyping for the community garden sensors.</p>
+          <div class="comments" id="comments-2"></div>
+        </div>
+
+        <div class="post">
+          <span class="time">4d ago</span>
+          <span class="tag">#mentorship</span>
+          <h3>Office hours recap: breaking into backend roles</h3>
+          <p>Great turnout this week. Recording and the resource list are up for anyone who couldn't make it live.</p>
+          <div class="comments" id="comments-3"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Projects</h2>
+        <div class="post">
+          <span class="time">In progress</span>
+          <h3>Mesh sensor network</h3>
+          <p>Low-power mesh nodes for community garden soil and weather sensing, built on a custom PCB.</p>
+        </div>
+        <div class="post">
+          <span class="time">Shipped</span>
+          <h3>raft-tune</h3>
+          <p>A small toolkit for profiling and tuning Raft consensus timeouts under real network jitter.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="card" id="about">
+        <h2>About</h2>
+        <p>Backend engineer focused on distributed systems and resilient infrastructure. Outside of work, I build small embedded electronics projects and mentor newer engineers in the TechVerse community.</p>
+      </div>
+
+      <div class="card">
+        <h2>Experience</h2>
+        <div class="job">Senior backend engineer, Northwind Systems <small>2022 - present</small></div>
+        <div class="job">Backend engineer, Lucent Data <small>2019 - 2022</small></div>
+        <div class="job">B.Sc. Computer Engineering, University of Lagos <small>2015 - 2019</small></div>
+      </div>
+
+      <div class="card">
+        <h2>Skills</h2>
+        <span class="skill">Distributed systems</span>
+        <span class="skill">Rust</span>
+        <span class="skill">Embedded</span>
+        <span class="skill">Postgres</span>
+        <span class="skill">Circuit design</span>
+        <span class="skill">Mentoring</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">&copy; 2026 TechVerse. Tech &bull; Connect &bull; Inspire</div>
+
+  <!-- Message form -->
+  <div class="overlay" id="messageOverlay">
+    <div class="box">
+      <h2>Message Amara</h2>
+      <p class="muted">Enter the email address of the person you are writing to.</p>
+
+      <label for="toEmail">Recipient email</label>
+      <input type="email" id="toEmail" placeholder="name@example.com">
+
+      <label for="messageText">Message</label>
+      <textarea id="messageText" placeholder="Write your message here..."></textarea>
+
+      <div class="error" id="errorText"></div>
+
+      <div class="actions">
+        <button class="btn btn-outline" id="cancelBtn">Cancel</button>
+        <button class="btn btn-main" id="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success popup -->
+  <div class="overlay" id="successOverlay">
+    <div class="box popup">
+      <div class="tick">&#10004;</div>
+      <h2 id="popupTitle">Message sent</h2>
+      <p id="popupText">Your message was delivered successfully.</p>
+      <button class="btn btn-main" id="closePopup">OK</button>
+    </div>
+  </div>
+
+  <!-- EmailJS (sends the email) -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+
+  <script>
+/* =========================================
+   PART 1: SENDING EMAIL
+   ========================================= */
+var PUBLIC_KEY  = "YOUR_PUBLIC_KEY";
+var SERVICE_ID  = "YOUR_SERVICE_ID";
+var TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+
+emailjs.init({ publicKey: PUBLIC_KEY });
+
+var openMessage    = document.getElementById("openMessage");
+var connectBtn     = document.getElementById("connectBtn");
+var messageOverlay = document.getElementById("messageOverlay");
+var successOverlay = document.getElementById("successOverlay");
+var toEmail        = document.getElementById("toEmail");
+var messageText    = document.getElementById("messageText");
+var errorText      = document.getElementById("errorText");
+var sendBtn        = document.getElementById("sendBtn");
+var cancelBtn      = document.getElementById("cancelBtn");
+var closePopup     = document.getElementById("closePopup");
+var popupTitle     = document.getElementById("popupTitle");
+var popupText      = document.getElementById("popupText");
+
+openMessage.onclick = function () {
+  errorText.textContent = "";
+  messageOverlay.classList.add("show");
+};
+cancelBtn.onclick = function () {
+  messageOverlay.classList.remove("show");
+};
+connectBtn.onclick = function () {
+  showPopup("Request sent", "Your connection request was sent to Amara.");
+};
+closePopup.onclick = function () {
+  successOverlay.classList.remove("show");
+};
+
+function showPopup(title, text) {
+  popupTitle.textContent = title;
+  popupText.textContent = text;
+  successOverlay.classList.add("show");
+}
+
+sendBtn.onclick = function () {
+  var email = toEmail.value.trim();
+  var text  = messageText.value.trim();
+
+  if (email === "" || email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+    errorText.textContent = "Please enter a valid email address.";
+    return;
+  }
+  if (text === "") {
+    errorText.textContent = "Please write a message.";
+    return;
+  }
+
+  errorText.textContent = "";
+  sendBtn.textContent = "Sending...";
+  sendBtn.disabled = true;
+
+  var info = { to_email: email, message: text };
+
+  emailjs.send(SERVICE_ID, TEMPLATE_ID, info)
+    .then(function () {
+      messageOverlay.classList.remove("show");
+      toEmail.value = "";
+      messageText.value = "";
+      showPopup("Message sent", "Your message was delivered successfully.");
+    })
+    .catch(function () {
+      errorText.textContent = "Message failed to send. Please try again.";
+    })
+    .finally(function () {
+      sendBtn.textContent = "Send";
+      sendBtn.disabled = false;
+    });
+};
+
+
+/* =========================================
+   PART 2: COMMENTS (reply, edit, delete)
+   ========================================= */
+
+// Everyone's comments. "mine: true" means YOU wrote it.
+// "replyTo" is the id of the comment being replied to (0 = not a reply).
+var comments = [
+  { id: 1, post: 1, author: "Tomiwa Bello", text: "Curious what timeout value you landed on for the follower heartbeat.", mine: false, replyTo: 0 },
+  { id: 2, post: 1, author: "Ngozi Umeh", text: "This is exactly the write-up I needed, saving it.", mine: false, replyTo: 0 },
+  { id: 3, post: 2, author: "Chidi Okafor", text: "Nice work! What software did you use to route the board?", mine: false, replyTo: 0 },
+  { id: 4, post: 2, author: "Fatima Bello", text: "Would love to help test this on our community plot.", mine: false, replyTo: 0 },
+  { id: 5, post: 3, author: "Kwame Asante", text: "Thank you for this, really helped me get my resume together.", mine: false, replyTo: 0 },
+  { id: 6, post: 3, author: "Ada Nwosu", text: "Is there a recording for people in a different time zone?", mine: false, replyTo: 0 }
+];
+
+var nextId = 100;        // ids for new comments
+var replyingTo = 0;      // id of the comment we are replying to (0 = none)
+var editingId = 0;       // id of the comment we are editing (0 = none)
+
+// Load saved comments from this browser (if there are any)
+try {
+  var saved = localStorage.getItem("techverseComments");
+  if (saved) {
+    var data = JSON.parse(saved);
+    comments = data.comments;
+    nextId = data.nextId;
+  }
+} catch (e) { }
+
+function saveComments() {
+  try {
+    localStorage.setItem("techverseComments",
+      JSON.stringify({ comments: comments, nextId: nextId }));
+  } catch (e) { }
+}
+
+// Stops people typing HTML into a comment
+function safe(text) {
+  var div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function findComment(id) {
+  for (var i = 0; i < comments.length; i++) {
+    if (comments[i].id === id) { return comments[i]; }
+  }
+  return null;
+}
+
+// Builds the HTML for ONE comment
+function commentHTML(c) {
+  var html = "";
+  var cls = c.replyTo !== 0 ? "comment reply" : "comment";
+  html += '<div class="' + cls + '">';
+
+  html += '<div class="author">' + safe(c.author);
+  if (c.mine) { html += '<span>(you)</span>'; }
+  html += '</div>';
+
+  if (c.replyTo !== 0) {
+    var parent = findComment(c.replyTo);
+    if (parent) {
+      html += '<div class="replyto">Replying to ' + safe(parent.author) + '</div>';
+    }
+  }
+
+  if (editingId === c.id) {
+    // Edit mode: show a box with the old text
+    html += '<textarea id="editBox" style="width:100%;height:60px;padding:8px;font-size:16px;background:#070918;color:#e8ebff;border:1px solid #25295a;border-radius:6px;">' + safe(c.text) + '</textarea>';
+    html += '<button class="small-btn" onclick="saveEdit(' + c.id + ')">Save</button>';
+    html += '<button class="small-btn" onclick="cancelEdit()">Cancel</button>';
+  } else {
+    html += '<p>' + safe(c.text) + '</p>';
+    html += '<button class="small-btn" onclick="startReply(' + c.id + ')">Reply</button>';
+    // Edit and Delete only show on YOUR comments
+    if (c.mine) {
+      html += '<button class="small-btn" onclick="startEdit(' + c.id + ')">Edit</button>';
+      html += '<button class="small-btn delete" onclick="deleteComment(' + c.id + ')">Delete</button>';
+    }
+  }
+
+  // The reply box appears under the comment you chose to reply to
+  if (replyingTo === c.id) {
+    html += '<div class="replying">Replying to ' + safe(c.author) + '</div>';
+    html += '<div class="comment-form">';
+    html += '<textarea id="replyBox" placeholder="Write your reply..."></textarea>';
+    html += '<div class="row">';
+    html += '<button class="btn btn-main" onclick="sendReply(' + c.post + ')">Reply</button> ';
+    html += '<button class="btn btn-outline" onclick="cancelReply()">Cancel</button>';
+    html += '</div></div>';
+  }
+
+  html += '</div>';
+  return html;
+}
+
+// Draws all the comments for one post
+function showComments(postNumber) {
+  var html = "";
+
+  // First the main comments, each followed by its replies
+  for (var i = 0; i < comments.length; i++) {
+    var c = comments[i];
+    if (c.post === postNumber && c.replyTo === 0) {
+      html += commentHTML(c);
+      for (var j = 0; j < comments.length; j++) {
+        if (comments[j].replyTo === c.id) {
+          html += commentHTML(comments[j]);
+        }
+      }
+    }
+  }
+
+  // The box for writing a new comment
+  html += '<div class="comment-form">';
+  html += '<textarea id="newBox' + postNumber + '" placeholder="Write a comment..."></textarea>';
+  html += '<div class="row"><button class="btn btn-main" onclick="addComment(' + postNumber + ')">Comment</button></div>';
+  html += '</div>';
+
+  document.getElementById("comments-" + postNumber).innerHTML = html;
+}
+
+function showAll() {
+  showComments(1);
+  showComments(2);
+  showComments(3);
+}
+
+// Add a new comment
+function addComment(postNumber) {
+  var box = document.getElementById("newBox" + postNumber);
+  var text = box.value.trim();
+  if (text === "") { return; }
+  comments.push({ id: nextId, post: postNumber, author: "You", text: text, mine: true, replyTo: 0 });
+  nextId++;
+  saveComments();
+  showAll();
+}
+
+// Reply to someone's comment
+function startReply(id) {
+  replyingTo = id;
+  editingId = 0;
+  showAll();
+}
+function cancelReply() {
+  replyingTo = 0;
+  showAll();
+}
+function sendReply(postNumber) {
+  var text = document.getElementById("replyBox").value.trim();
+  if (text === "") { return; }
+  // If we reply to a reply, attach it to the main comment
+  var parent = findComment(replyingTo);
+  var mainId = parent.replyTo !== 0 ? parent.replyTo : parent.id;
+  comments.push({ id: nextId, post: postNumber, author: "You", text: text, mine: true, replyTo: mainId });
+  nextId++;
+  replyingTo = 0;
+  saveComments();
+  showAll();
+}
+
+// Edit your own comment
+function startEdit(id) {
+  var c = findComment(id);
+  if (!c.mine) { return; }      // safety: only your own
+  editingId = id;
+  replyingTo = 0;
+  showAll();
+}
+function cancelEdit() {
+  editingId = 0;
+  showAll();
+}
+function saveEdit(id) {
+  var c = findComment(id);
+  if (!c.mine) { return; }
+  var text = document.getElementById("editBox").value.trim();
+  if (text === "") { return; }
+  c.text = text;
+  editingId = 0;
+  saveComments();
+  showAll();
+}
+
+// Delete your own comment (and replies under it)
+function deleteComment(id) {
+  var c = findComment(id);
+  if (!c.mine) { return; }      // safety: only your own
+  if (!confirm("Delete this comment?")) { return; }
+  var keep = [];
+  for (var i = 0; i < comments.length; i++) {
+    if (comments[i].id !== id && comments[i].replyTo !== id) {
+      keep.push(comments[i]);
+    }
+  }
+  comments = keep;
+  saveComments();
+  showAll();
+}
+
+showAll();
+  
+
+    /* =========================================
+       LOGIN STATUS (shows Login or Logout in the top bar)
+       ========================================= */
+    var loginLink   = document.getElementById("loginLink");
+    var accountLink = document.getElementById("accountLink");
+    var logoutLink  = document.getElementById("logoutLink");
+    var loggedInEmail = localStorage.getItem("techverseLoggedIn");
+
+    if (loggedInEmail) {
+      loginLink.classList.add("hidden");
+      accountLink.classList.remove("hidden");
+      logoutLink.classList.remove("hidden");
+    }
+
+    logoutLink.onclick = function (event) {
+      event.preventDefault();
+      localStorage.removeItem("techverseLoggedIn");
+      location.reload();
+    };
+  </script>
+
+</body>
+</html>

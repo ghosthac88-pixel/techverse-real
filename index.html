@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechVerse is a community for engineers and makers. Tech, Connect, Inspire.">
+  <title>TechVerse - Tech. Connect. Inspire.</title>
+  <link rel="icon" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+/* Colours taken from the logo */
+:root {
+  --black: #05060f;
+  --card: #0d1024;
+  --line: #25295a;
+  --cyan: #12c8ff;
+  --blue: #2f5bff;
+  --purple: #a63cf5;
+  --text: #e8ebff;
+  --muted: #9aa0cf;
+  --gradient: linear-gradient(90deg, #12c8ff, #2f5bff, #a63cf5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Source Sans 3", Arial, sans-serif;
+  background: var(--black);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: Orbitron, Arial, sans-serif; color: white; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--muted); }
+
+/* ---------- Top bar ---------- */
+.topbar { background: #080a1a; border-bottom: 2px solid transparent;
+          border-image: var(--gradient) 1; }
+.topbar .container { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+.topbar img { height: 52px; width: 52px; }
+.topbar a { color: var(--muted); text-decoration: none; margin-left: 20px; }
+.topbar a:hover { color: var(--cyan); }
+
+/* ---------- Buttons and avatar ---------- */
+.btn { padding: 10px 22px; border-radius: 6px; font-size: 16px; font-family: inherit;
+       font-weight: 600; cursor: pointer; border: 2px solid var(--blue); }
+.btn-main { background: var(--gradient); color: white; border-color: transparent; }
+.btn-main:hover { opacity: 0.85; }
+.avatar {
+  width: 100px; height: 100px; border-radius: 50%; flex-shrink: 0;
+  background: var(--gradient); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Orbitron, Arial, sans-serif; font-size: 32px; font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.footer { border-top: 1px solid var(--line); color: var(--muted); text-align: center;
+          padding: 25px 0; font-size: 14px; margin-top: 30px; }
+
+/* =========================================
+   HOME PAGE
+   ========================================= */
+.topbar .logo-link { margin-left: 0; }
+
+.hero { text-align: center; padding: 50px 20px; border-bottom: 1px solid var(--line); }
+.hero img { width: 150px; height: 150px; }
+.hero h1 { font-size: 34px; margin: 15px 0 8px; }
+.hero p { color: var(--muted); max-width: 560px; margin: 0 auto 20px; }
+
+.search-box { max-width: 500px; margin: 0 auto; display: flex; gap: 8px; }
+.search-box input {
+  flex: 1; padding: 12px; font-size: 16px; font-family: inherit;
+  background: #070918; color: var(--text);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+.search-box input:focus { outline: 2px solid var(--blue); }
+
+.section { padding: 30px 20px 0; }
+.section h2.title { font-size: 22px; margin-bottom: 15px; }
+
+.grid { display: flex; flex-wrap: wrap; gap: 15px; }
+.member-card {
+  flex: 1 1 200px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 8px; padding: 20px; text-align: center;
+  text-decoration: none; color: var(--text);
+}
+.member-card:hover { border-color: var(--cyan); }
+.member-card .avatar { width: 70px; height: 70px; font-size: 22px; margin: 0 auto 10px; }
+.member-card h3 { font-size: 16px; }
+.member-card p { font-size: 14px; color: var(--muted); }
+
+.topic { display: inline-block; background: #151a45; color: var(--cyan);
+         padding: 6px 14px; border-radius: 20px; margin: 0 8px 8px 0; font-size: 14px; }
+
+.feed-card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+             padding: 16px; margin-bottom: 12px; }
+.feed-card h3 { font-size: 16px; margin: 4px 0; }
+.feed-card a { color: white; text-decoration: none; }
+.feed-card a:hover { color: var(--cyan); }
+.feed-card small { color: var(--muted); }
+
+.no-results { display: none; color: var(--muted); padding: 10px 0; }
+
+.join { text-align: center; margin: 40px 20px; padding: 30px 20px;
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.join h2 { margin-bottom: 8px; }
+.join p { color: var(--muted); margin-bottom: 15px; }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 26px; }
+  .search-box { flex-direction: column; }
+  .search-box .btn { width: 100%; }
+}
+    .hidden { display: none; }
+    .welcome { color: var(--cyan); font-weight: 600; margin-bottom: 15px; }
+
+    @media (max-width: 600px) {
+      .topbar .container { height: auto; min-height: 70px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+      .topbar a { margin-left: 10px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container">
+      <a href="index.html" class="logo-link"><img src="logo.png" alt="TechVerse logo"></a>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="#members">Members</a>
+        <a href="#latest">Latest</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html" id="loginLink">Login</a>
+        <a href="account.html" id="accountLink" class="hidden">My profile</a>
+        <a href="#" id="logoutLink" class="hidden">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero with search -->
+  <div class="hero">
+    <img src="logo.png" alt="TechVerse logo">
+    <h1>Welcome to TechVerse</h1>
+    <p class="welcome hidden" id="welcome"></p>
+    <p>A community where engineers and makers share what they build, learn from each other and inspire the next generation.</p>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search members, topics or posts...">
+      <button class="btn btn-main" id="searchBtn">Search</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Members -->
+    <div class="section" id="members">
+      <h2 class="title">Featured members</h2>
+      <div class="grid">
+
+        <a href="profile.html" class="member-card searchable">
+          <div class="avatar">AK</div>
+          <h3>Amara Kalu</h3>
+          <p>@amara.builds</p>
+          <p>Backend engineer, distributed systems, embedded circuits</p>
+        </a>
+
+        <div class="member-card searchable">
+          <div class="avatar">TB</div>
+          <h3>Tomiwa Bello</h3>
+          <p>Software engineer, consensus and databases</p>
+        </div>
+
+        <div class="member-card searchable">
+          <div class="avatar">CO</div>
+          <h3>Chidi Okafor</h3>
+          <p>Hardware tinkerer, PCB design and sensors</p>
+        </div>
+
+        <div class="member-card searchable">
+          <div class="avatar">NU</div>
+          <h3>Ngozi Umeh</h3>
+          <p>Student developer, learning backend and Rust</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Topics -->
+    <div class="section">
+      <h2 class="title">Popular topics</h2>
+      <div>
+        <span class="topic searchable">#distributed-systems</span>
+        <span class="topic searchable">#rust</span>
+        <span class="topic searchable">#embedded</span>
+        <span class="topic searchable">#postgres</span>
+        <span class="topic searchable">#project-log</span>
+        <span class="topic searchable">#mentorship</span>
+      </div>
+    </div>
+
+    <!-- Latest posts -->
+    <div class="section" id="latest">
+      <h2 class="title">Latest posts</h2>
+
+      <div class="feed-card searchable">
+        <small>#distributed-systems &nbsp;|&nbsp; 2h ago &nbsp;|&nbsp; Amara Kalu</small>
+        <h3><a href="profile.html#posts">Notes on tuning consensus timeouts</a></h3>
+        <small>84 likes &nbsp;|&nbsp; 19 replies</small>
+      </div>
+
+      <div class="feed-card searchable">
+        <small>#project-log &nbsp;|&nbsp; 1d ago &nbsp;|&nbsp; Amara Kalu</small>
+        <h3><a href="profile.html#posts">Built a tiny PCB for a weather node</a></h3>
+        <small>156 likes &nbsp;|&nbsp; 31 replies</small>
+      </div>
+
+      <div class="feed-card searchable">
+        <small>#mentorship &nbsp;|&nbsp; 4d ago &nbsp;|&nbsp; Amara Kalu</small>
+        <h3><a href="profile.html#posts">Office hours recap: breaking into backend roles</a></h3>
+        <small>62 likes &nbsp;|&nbsp; 12 replies</small>
+      </div>
+
+      <p class="no-results" id="noResults">No results found. Try another word.</p>
+    </div>
+
+    <!-- Join -->
+    <div class="join">
+      <h2>Tech. Connect. Inspire.</h2>
+      <p>Visit a member's profile, send them a message and join the conversation.</p>
+      <a href="profile.html"><button class="btn btn-main">View a profile</button></a>
+    </div>
+
+  </div>
+
+  <div class="footer">&copy; 2026 TechVerse. Tech &bull; Connect &bull; Inspire</div>
+
+  <script>
+// Search for members, topics and posts on the home page
+
+var searchInput = document.getElementById("searchInput");
+var searchBtn   = document.getElementById("searchBtn");
+var noResults   = document.getElementById("noResults");
+
+// Every card or tag with the class "searchable"
+var items = document.getElementsByClassName("searchable");
+
+function search() {
+  var word = searchInput.value.toLowerCase().trim();
+  var found = 0;
+
+  for (var i = 0; i < items.length; i++) {
+    var text = items[i].textContent.toLowerCase();
+
+    if (word === "" || text.indexOf(word) !== -1) {
+      items[i].style.display = "";       // show it
+      found++;
+    } else {
+      items[i].style.display = "none";   // hide it
+    }
+  }
+
+  // Show a message if nothing matched
+  if (found === 0) {
+    noResults.style.display = "block";
+  } else {
+    noResults.style.display = "none";
+  }
+}
+
+// Search when you click the button or type
+searchBtn.onclick = search;
+searchInput.oninput = search;
+
+// Press Enter to search
+searchInput.onkeydown = function (event) {
+  if (event.key === "Enter") { search(); }
+};
+
+
+    /* =========================================
+       LOGIN STATUS (shows Login or Logout in the top bar)
+       ========================================= */
+    var loginLink   = document.getElementById("loginLink");
+    var accountLink = document.getElementById("accountLink");
+    var logoutLink  = document.getElementById("logoutLink");
+    var loggedInEmail = localStorage.getItem("techverseLoggedIn");
+
+    if (loggedInEmail) {
+      loginLink.classList.add("hidden");
+      accountLink.classList.remove("hidden");
+      logoutLink.classList.remove("hidden");
+    }
+
+    logoutLink.onclick = function (event) {
+      event.preventDefault();
+      localStorage.removeItem("techverseLoggedIn");
+      location.reload();
+    };
+
+    // Say hello to the person who is logged in
+    if (loggedInEmail) {
+      var allUsers = JSON.parse(localStorage.getItem("techverseUsers") || "[]");
+      for (var u = 0; u < allUsers.length; u++) {
+        if (allUsers[u].email === loggedInEmail) {
+          var welcome = document.getElementById("welcome");
+          welcome.textContent = "Welcome back, " + allUsers[u].name + "!";
+          welcome.classList.remove("hidden");
+        }
+      }
+    }
+  </script>
+</body>
+</html>
